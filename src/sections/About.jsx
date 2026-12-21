@@ -14,7 +14,7 @@ import gradFriends from '../assets/photos/graduation-friends.jpg'
 import episodeThumb from '../assets/photos/tutv-episode.jpg'
 import igThumb from '../assets/photos/tutv-interview.jpg'
 import Tilt from '../components/Tilt.jsx'
-import { event } from '../lib/analytics.js'
+import { event } from '../lib/visits.js'
 
 const TUTV_PAGE = 'https://templetv.net/shows/temple-esports-central/marvel-rivals/'
 const IG_POST = 'https://www.instagram.com/p/DIwbhHRtvo1/'

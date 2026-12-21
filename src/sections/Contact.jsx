@@ -4,7 +4,7 @@ import { FaEnvelope, FaLinkedinIn, FaGithub, FaCopy, FaCheck, FaArrowUpRightFrom
 import { Section, SectionHead } from '../components/Section.jsx'
 import Reveal, { RevealList } from '../components/Reveal.jsx'
 import { site } from '../data/site.js'
-import { event } from '../lib/analytics.js'
+import { event } from '../lib/visits.js'
 
 const reasons = ['A role or opportunity', 'A freelance project', 'Esports', 'Just saying hi']
 

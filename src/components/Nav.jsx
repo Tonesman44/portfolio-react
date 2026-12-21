@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import { FaBars, FaXmark } from 'react-icons/fa6'
 import { nav } from '../data/site.js'
 import useActiveSection from '../hooks/useActiveSection.js'
-import { viewOnce } from '../lib/analytics.js'
+import { viewOnce } from '../lib/visits.js'
 import { useCut } from './Cut.jsx'
 
 export default function Nav() {

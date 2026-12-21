@@ -5,7 +5,7 @@ import { Section, SectionHead } from '../components/Section.jsx'
 import Reveal, { RevealList } from '../components/Reveal.jsx'
 import Plate from '../components/Plate.jsx'
 import { useCut } from '../components/Cut.jsx'
-import { event } from '../lib/analytics.js'
+import { event } from '../lib/visits.js'
 import { experience } from '../data/experience.js'
 
 function Clients({ c }) {

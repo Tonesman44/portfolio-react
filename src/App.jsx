@@ -14,6 +14,15 @@ import Skills from './sections/Skills.jsx'
 import Resume from './sections/Resume.jsx'
 import Contact from './sections/Contact.jsx'
 import { scrollToId } from './lib/scroll.js'
+import '@fontsource/big-shoulders-display/latin-800'
+import '@fontsource/big-shoulders-display/latin-900'
+import './styles/base.css'
+import './styles/components.css'
+import './styles/mocks.css'
+import './styles/pages.css'
+
+// Browsers restore the old scroll position on reload; the intro wipe expects to start at the top.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 
 export default function App() {
   // Deep links like /#projects still land on the right section.

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { FaArrowRight } from 'react-icons/fa6'
 import Reveal, { RevealList } from './Reveal.jsx'
-import { event } from '../lib/analytics.js'
+import { event } from '../lib/visits.js'
 import { caseStudies } from '../data/caseStudies.js'
 
 const ease = [0.2, 0.8, 0.2, 1]

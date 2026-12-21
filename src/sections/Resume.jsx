@@ -4,7 +4,7 @@ import Reveal, { RevealList } from '../components/Reveal.jsx'
 import Tilt from '../components/Tilt.jsx'
 import preview from '../assets/photos/resume-preview.jpg'
 import { site } from '../data/site.js'
-import { event } from '../lib/analytics.js'
+import { event } from '../lib/visits.js'
 
 const glance = [
   ['Now', 'Full stack engineer, Excellis Interactive'],

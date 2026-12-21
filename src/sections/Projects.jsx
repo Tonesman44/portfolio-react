@@ -10,7 +10,7 @@ import CaseStudy from '../components/CaseStudy.jsx'
 import { useCut } from '../components/Cut.jsx'
 import useMedia from '../hooks/useMedia.js'
 import { NAV_H } from '../lib/scroll.js'
-import { event, viewOnce } from '../lib/analytics.js'
+import { event, viewOnce } from '../lib/visits.js'
 import { projects } from '../data/projects.js'
 import { site } from '../data/site.js'
 
