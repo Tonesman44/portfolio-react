@@ -4,12 +4,14 @@ const px = (n) => `${n}px`
 const deg = (n) => `${n}deg`
 
 /* One flat rectangle placed in the room. x/y/z is its center (y points down, the floor is at 850),
-   w/h its size, and rx/ry/rz turn it: rx 90 lays it flat, ry 90 puts it on a side wall. */
-export function Plane({ as: Tag = 'div', c = '', x = 0, y = 0, z = 0, w, h, rx, ry, rz, children, ...rest }) {
+   w/h its size, and rx/ry/rz turn it: rx 90 lays it flat, ry 90 puts it on a side wall.
+   k draws it at 1/k resolution to save memory (see .p3 in room.css). */
+export function Plane({ as: Tag = 'div', c = '', x = 0, y = 0, z = 0, w, h, rx, ry, rz, k, children, ...rest }) {
   const style = { '--x': px(x), '--y': px(y), '--z': px(z), '--w': px(w), '--h': px(h) }
   if (rx) style['--rx'] = deg(rx)
   if (ry) style['--ry'] = deg(ry)
   if (rz) style['--rz'] = deg(rz)
+  if (k) style['--k'] = k
   return <Tag className={`p3 ${c}`} style={style} {...rest}>{children}</Tag>
 }
 

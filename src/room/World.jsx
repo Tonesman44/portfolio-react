@@ -12,18 +12,18 @@ import Monitor from './Monitor.jsx'
 const Shell = memo(function Shell() {
   return (
     <>
-      <Plane c="wall-back" z={-2400} w={2600} h={1700} />
-      <Plane c="wall-side" x={-1300} z={-1200} w={2400} h={1700} ry={90} />
-      <Plane c="wall-side right" x={1300} z={-1200} w={2400} h={1700} ry={-90} />
-      <Plane c="ceil" y={-850} z={-1200} w={2600} h={2400} rx={-90} />
-      <Plane c="floor" y={850} z={-1200} w={2600} h={2400} rx={90} />
+      <Plane c="wall-back" z={-2400} w={2600} h={1700} k={4} />
+      <Plane c="wall-side" x={-1300} z={-1200} w={2400} h={1700} ry={90} k={4} />
+      <Plane c="wall-side right" x={1300} z={-1200} w={2400} h={1700} ry={-90} k={4} />
+      <Plane c="ceil" y={-850} z={-1200} w={2600} h={2400} rx={-90} k={8} />
+      <Plane c="floor" y={850} z={-1200} w={2600} h={2400} rx={90} k={3} />
       <Plane c="skirt" y={822} z={-2398} w={2600} h={56} />
       <Plane c="skirt" x={-1298} y={822} z={-1200} w={2400} h={56} ry={90} />
       <Plane c="skirt" x={1298} y={822} z={-1200} w={2400} h={56} ry={-90} />
-      <Plane c="spill" x={-700} y={848} z={-1880} w={1300} h={1000} rx={90} />
-      <Plane c="rug" x={-120} y={847} z={-1000} w={1500} h={900} rx={90} />
-      <Plane c="shade" x={540} y={846} z={-1940} w={1500} h={1100} rx={90} />
-      <Plane c="shade" x={-700} y={846} z={-2070} w={820} h={780} rx={90} />
+      <Plane c="spill" x={-700} y={848} z={-1880} w={1300} h={1000} rx={90} k={4} />
+      <Plane c="rug" x={-120} y={847} z={-1000} w={1500} h={900} rx={90} k={2} />
+      <Plane c="shade" x={540} y={846} z={-1940} w={1500} h={1100} rx={90} k={6} />
+      <Plane c="shade" x={-700} y={846} z={-2070} w={820} h={780} rx={90} k={6} />
 
       {/* Curtains */}
       <Plane c="rod" x={-700} y={-640} z={-2376} w={1340} h={16} />
@@ -42,7 +42,7 @@ const Shell = memo(function Shell() {
       <Plane c="ledge" x={560} y={-346} z={-2324} w={1260} h={20} />
 
       {/* Desk: top, apron, drawers on the right, a panel on the left. It stops short of the bookcase. */}
-      <Plane c="desk-top" x={540} y={435} z={-1940} w={1240} h={900} rx={90} />
+      <Plane c="desk-top" x={540} y={435} z={-1940} w={1240} h={900} rx={90} k={2} />
       <Plane c="desk-face" x={540} y={457} z={-1490} w={1240} h={44} />
       <Plane c="drawers" x={970} y={664} z={-1500} w={380} h={372}><i /><i /><i /></Plane>
       <Plane c="desk-face" x={780} y={664} z={-1940} w={880} h={372} ry={-90} />
@@ -56,7 +56,7 @@ const Shell = memo(function Shell() {
       <Plane c="mouse" x={800} y={432} z={-1780} w={62} h={100} rx={90} />
       <Cross c="lamp-arm" x={-30} y={300} z={-2290} w={12} h={270} />
       <Cross c="lamp-head" x={-30} y={150} z={-2290} w={190} h={110} />
-      <Plane c="lamp-pool" x={90} y={433} z={-2080} w={640} h={560} rx={90} />
+      <Plane c="lamp-pool" x={90} y={433} z={-2080} w={640} h={560} rx={90} k={4} />
 
       {/* Bookcase sides and top */}
       <Plane c="side-panel" x={1260} y={-110} z={-600} w={80} h={1000} />
@@ -296,10 +296,10 @@ export default function World({ at, go, theme, canvasRef, nextScene, skill, pick
       <Place id="projects" c="monitor" {...here} x={540} y={45} z={-2320} w={1100} h={640}><Monitor arrowsRef={arrows} /></Place>
 
       {/* Resume: a sheet of paper on the side table under the window */}
-      <Place id="resume" c="paper" {...here} x={-700} y={556} z={-2085} w={400} h={518} rx={90}><Sheet /></Place>
+      <Place id="resume" c="paper" {...here} x={-700} y={556} z={-2085} w={400} h={518} rx={90} k={0.5}><Sheet /></Place>
 
       {/* Contact: the phone on the left of the desk, under the lamp */}
-      <Place id="contact" c="phone" {...here} x={130} y={430} z={-1780} w={176} h={360} rx={90} rz={6}><Handset /></Place>
+      <Place id="contact" c="phone" {...here} x={130} y={430} z={-1780} w={176} h={360} rx={90} rz={6} k={0.8}><Handset /></Place>
 
       <Place id="experience" c="pinboard" {...here} x={-1294} y={-110} z={-1250} w={1700} h={1000} ry={90}><Board /></Place>
 

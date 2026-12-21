@@ -12,7 +12,7 @@ const clamp = (v, lim) => Math.max(-lim, Math.min(lim, v))
    - right/down: the directions a drag slides the camera, across the face of the spot.
    - lim: how far it may slide (world units), or how far the head may turn in the room view (degrees). */
 function frameFor(id, P) {
-  const s = SPOTS[id], vw = innerWidth, vh = innerHeight, narrow = vw < NARROW
+  const s = SPOTS[id], vw = innerWidth, vh = innerHeight, q = window.roomScale || 1, narrow = vw / q < NARROW
   const fw0 = s.fw || .8, fw = fw0 * (!narrow ? 1 : id === 'room' ? 2.4 : 3.4), fh = s.fh || .72
   // Never back the camera out through the opposite wall
   const d = Math.min(s.max || 1e9, s.min ? P * s.h / s.min : 1e9, P * Math.max(s.w / (vw * fw), s.h / (vh * fh)))
@@ -22,7 +22,7 @@ function frameFor(id, P) {
   const lim = id === 'room'
     ? { x: narrow ? 70 : 28, y: narrow ? 16 : 8 }
     // Nothing to slide when the spot already fits; on a phone, a little extra so the caption never hides the last line
-    : { x: Math.max(0, ((s.pw || s.w) - vw * unit * fw0) / 2), y: Math.max(0, ((s.ph || s.h) - vh * unit * fh) / 2) + (narrow ? 70 * unit : 0) }
+    : { x: Math.max(0, ((s.pw || s.w) - vw * unit * fw0) / 2), y: Math.max(0, ((s.ph || s.h) - vh * unit * fh) / 2) + (narrow ? 70 * q * unit : 0) }
   return { s, d, unit, lim, back: axis(0, 0, 1), right: axis(1, 0, 0), down: axis(0, 1, 0) }
 }
 
@@ -97,7 +97,7 @@ export function useCamera({ sceneRef, worldRef, at, tick }) {
     const onMove = (e) => {
       if (drag && e.pointerId === drag.id) {
         const dx = e.clientX - drag.x, dy = e.clientY - drag.y
-        if (!drag.moved && Math.hypot(dx, dy) < 8) return
+        if (!drag.moved && Math.hypot(dx, dy) < 8 * (window.roomScale || 1)) return
         drag.moved = dragged = true
         drag.x = e.clientX; drag.y = e.clientY
         if (st.at === 'room') { st.pan.x -= dx * .16; st.pan.y += dy * .08 }

@@ -66,6 +66,19 @@ export default function Room() {
     return () => { root.classList.remove('room-on'); delete root.dataset.theme }
   }, [theme])
 
+  // Stand-ins for media queries: widths are measured in real screen pixels (see --q in index.html)
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    const size = () => {
+      const w = innerWidth / (window.roomScale || 1)
+      root.classList.toggle('w-mid', w <= 1180)
+      root.classList.toggle('w-small', w <= 700)
+    }
+    size()
+    addEventListener('resize', size)
+    return () => { removeEventListener('resize', size); root.classList.remove('w-mid', 'w-small') }
+  }, [])
+
   useEffect(() => { liftCurtain() }, [])
 
   useEffect(() => {

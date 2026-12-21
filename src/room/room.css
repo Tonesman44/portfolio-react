@@ -20,7 +20,7 @@
   --screen: #0d1317; --screen-2: #151e24; --screen-ink: #e8edf0; --screen-dim: #8a9aa5;
   --hud-ink: #f3ece0; --ascii-bg: #04070c; --leaf: #3f8f5a;
   --g1: #a8433b; --g2: #c0733a; --g3: #b9933a; --g4: #3b7f86; --g5: #6f5596; --g6: #56824f;
-  --light: radial-gradient(1000px 800px at 60% 12%, rgba(255, 176, 92, .2), transparent 70%);
+  --light: radial-gradient(38% 47% at 60% 12%, rgba(255, 176, 92, .2), transparent 70%);
 }
 [data-theme="golden"] {
   --void: #d8c6a8;
@@ -48,10 +48,14 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 /* ── 3D stage ─────────────────────────────────────────────────────── */
 .scene { position: fixed; inset: 0; overflow: hidden; }
 .world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+/* --k trades sharpness for memory. A plane is drawn at 1/k of its size and scaled back up, so a wall
+   with k 4 costs a sixteenth of the memory. Phones run out of graphics memory without this. k below 1
+   does the reverse for small things you read close up (the resume). */
 .p3 {
-  position: absolute; left: 0; top: 0; width: var(--w); height: var(--h);
-  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
-  transform: translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px)) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)) rotateZ(var(--rz, 0deg)) translateZ(var(--lift, 0px));
+  --wk: calc(var(--w) / var(--k, 1)); --hk: calc(var(--h) / var(--k, 1));
+  position: absolute; left: 0; top: 0; width: var(--wk); height: var(--hk);
+  margin: calc(var(--hk) / -2) 0 0 calc(var(--wk) / -2);
+  transform: translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px)) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)) rotateZ(var(--rz, 0deg)) translateZ(var(--lift, 0px)) scale(var(--k, 1));
   transition: transform var(--slow) var(--ease), box-shadow var(--slow) var(--ease); /* never background: a theme swap would repaint every plane each frame */
   backface-visibility: hidden;
 }
@@ -63,14 +67,14 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 .wall-side { background: var(--rail), linear-gradient(90deg, rgba(0,0,0,.3), transparent 60%), var(--wall-side); }
 .wall-side.right { background: var(--rail), linear-gradient(270deg, rgba(0,0,0,.3), transparent 60%), var(--wall-side); }
 .ceil { background: var(--ceil); }
-.floor { background: linear-gradient(rgba(0,0,0,.5), transparent 60%), repeating-linear-gradient(90deg, var(--floor-a) 0 118px, var(--floor-b) 118px 120px, var(--floor-a) 120px 238px, rgba(0,0,0,.25) 238px 240px); }
+.floor { background: linear-gradient(rgba(0,0,0,.5), transparent 60%), repeating-linear-gradient(90deg, var(--floor-a) 0 calc(118px / var(--k, 1)), var(--floor-b) calc(118px / var(--k, 1)) calc(120px / var(--k, 1)), var(--floor-a) calc(120px / var(--k, 1)) calc(238px / var(--k, 1)), rgba(0,0,0,.25) calc(238px / var(--k, 1)) calc(240px / var(--k, 1))); }
 .skirt { background: var(--trim); }
-.rug { background: radial-gradient(closest-side, transparent 62%, rgba(0,0,0,.14) 63% 66%, transparent 67%), repeating-linear-gradient(90deg, transparent 0 46px, rgba(0,0,0,.1) 46px 50px), var(--rug); border: 14px solid var(--rug-2); outline: 12px solid var(--rug); border-radius: 6px; }
+.rug { background: radial-gradient(closest-side, transparent 62%, rgba(0,0,0,.14) 63% 66%, transparent 67%), repeating-linear-gradient(90deg, transparent 0 calc(46px / var(--k, 1)), rgba(0,0,0,.1) calc(46px / var(--k, 1)) calc(50px / var(--k, 1))), var(--rug); border: calc(14px / var(--k, 1)) solid var(--rug-2); outline: calc(12px / var(--k, 1)) solid var(--rug); border-radius: calc(6px / var(--k, 1)); }
 .shade { background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); }
 .spill { background: linear-gradient(var(--spill), transparent 85%); clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); opacity: calc(.75 + var(--flash, 0) * 1.5); }
 
 /* Furniture */
-.desk-top { background: linear-gradient(rgba(0,0,0,.32), transparent 45%), repeating-linear-gradient(90deg, transparent 0 170px, rgba(0,0,0,.08) 170px 172px), var(--desk); border-radius: 6px; }
+.desk-top { background: linear-gradient(rgba(0,0,0,.32), transparent 45%), repeating-linear-gradient(90deg, transparent 0 calc(170px / var(--k, 1)), rgba(0,0,0,.08) calc(170px / var(--k, 1)) calc(172px / var(--k, 1))), var(--desk); border-radius: calc(6px / var(--k, 1)); }
 .desk-face { background: linear-gradient(rgba(0,0,0,.05), rgba(0,0,0,.3)), var(--desk-edge); }
 .drawers { background: linear-gradient(rgba(0,0,0,.05), rgba(0,0,0,.25)), var(--desk-edge); display: grid; grid-template-rows: repeat(3, 1fr); gap: 10px; padding: 14px; }
 .drawers i { border: 2px solid rgba(0,0,0,.32); border-radius: 4px; position: relative; }
@@ -211,7 +215,7 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 
 /* ── Resume: paper on the desk ────────────────────────────────────── */
 /* A full letter page (800 x 1035) shrunk onto the 400 x 518 sheet of paper, so the type keeps real resume proportions */
-.sheet { position: relative; width: 800px; height: 1035px; zoom: .5; background: var(--card); color: var(--card-ink); padding: 36px 46px; box-shadow: 12px 28px 60px rgba(0,0,0,.5); font-size: 10.4px; line-height: 1.34; }
+.sheet { position: relative; width: 800px; height: 1035px; background: var(--card); color: var(--card-ink); padding: 36px 46px; box-shadow: 12px 28px 60px rgba(0,0,0,.5); font-size: 10.4px; line-height: 1.34; }
 .paper h2 { font: 800 30px/1 var(--display); margin: 0; text-align: center; }
 .paper .sub { font: 400 10.5px var(--mono); color: var(--card-dim); margin: 7px 0 0; text-align: center; }
 .paper h3 { font: 600 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); border-bottom: 1.5px solid currentColor; padding-bottom: 3px; margin: 11px 0 5px; }
@@ -225,7 +229,7 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 .sticky a:hover { transform: translateY(-2px); }
 
 /* ── Contact: phone on the desk ───────────────────────────────────── */
-.handset { width: 220px; height: 450px; zoom: .8; background: var(--screen); border: 9px solid #0b0c0d; border-radius: 34px; color: var(--screen-ink); padding: 46px 18px 18px; box-shadow: 6px 14px 30px rgba(0,0,0,.55), 0 0 60px rgba(120, 190, 255, .18); display: grid; align-content: start; gap: 10px; }
+.handset { width: 220px; height: 450px; background: var(--screen); border: 9px solid #0b0c0d; border-radius: 34px; color: var(--screen-ink); padding: 46px 18px 18px; box-shadow: 6px 14px 30px rgba(0,0,0,.55), 0 0 60px rgba(120, 190, 255, .18); display: grid; align-content: start; gap: 10px; }
 .phone h2 { font: 800 28px/1 var(--display); margin: 0 0 4px; }
 .phone p { margin: 0 0 8px; font-size: 12px; color: var(--screen-dim); line-height: 1.4; }
 .phone a { display: block; padding: 12px 13px; border-radius: 14px; background: var(--screen-2); text-decoration: none; transition: transform var(--fast) var(--ease), background var(--fast); }
@@ -330,7 +334,7 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 .hud.themes { animation-delay: .65s; } .hud.dock { animation-delay: .8s; }
 
 /* ── HUD ──────────────────────────────────────────────────────────── */
-.hud { position: fixed; z-index: 10; }
+.hud { position: fixed; z-index: 10; zoom: var(--q, 1); } /* --q: see the script in index.html */
 .brand { left: 26px; top: 22px; transform-origin: left top; transition: transform var(--slow) var(--ease); }
 .room[data-at="room"] .brand { transform: scale(1.45); }
 .brand h1 { font: 800 22px/1 var(--display); margin: 0; }
@@ -340,8 +344,8 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 .themes button, .dock button, .extra button { font: 500 13px var(--body); padding: 8px 14px; border-radius: 999px; transition: background var(--fast), color var(--fast); }
 .themes button:hover, .dock button:hover, .extra button:hover { background: rgba(255,255,255,.1); }
 .themes button[aria-pressed="true"], .dock button[aria-current="true"], .extra button[aria-pressed="true"] { background: var(--accent); color: #111; }
-.dock { left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; padding: 5px; gap: 2px; max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; }
-.caption { left: 50%; top: 18px; transform: translateX(-50%); width: min(640px, calc(100vw - 560px)); min-width: 300px; padding: 11px 22px; border-radius: 20px; text-align: center; }
+.dock { left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; padding: 5px; gap: 2px; max-width: calc(100vw / var(--q, 1) - 24px); overflow-x: auto; scrollbar-width: none; }
+.caption { left: 50%; top: 18px; transform: translateX(-50%); width: min(640px, calc(100vw / var(--q, 1) - 560px)); min-width: 300px; padding: 11px 22px; border-radius: 20px; text-align: center; }
 .caption b { font: 800 17px/1.2 var(--display); }
 .caption span { display: block; font-size: 13px; line-height: 1.4; opacity: .82; margin-top: 2px; }
 .extra { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; margin-top: 8px; }
@@ -349,10 +353,9 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 .extra button { padding: 6px 12px; font-size: 12.5px; background: rgba(255,255,255,.07); }
 .vignette { position: fixed; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.42)); }
 [data-theme="golden"] .vignette { background: radial-gradient(ellipse at center, transparent 60%, rgba(90, 50, 20, .25)); }
-@media (max-width: 1180px) {
-  .caption { top: auto; bottom: 74px; width: calc(100vw - 24px); }
-  .brand p { display: none; }
-}
+/* Screen-size rules use classes that Room.jsx sets, not media queries, because of --q */
+.w-mid .caption { top: auto; bottom: 74px; width: calc(100vw / var(--q, 1) - 24px); }
+.w-mid .brand p { display: none; }
 
 
 @media (prefers-reduced-motion: reduce) {
@@ -360,14 +363,14 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 }
 
 /* ── Side table under the window (the resume sits on it) ──────────── */
-.table-top { background: linear-gradient(rgba(0,0,0,.28), transparent 50%), repeating-linear-gradient(90deg, transparent 0 150px, rgba(0,0,0,.08) 150px 152px), var(--desk); border-radius: 8px; box-shadow: 0 0 0 3px var(--desk-edge); }
+.table-top { background: linear-gradient(rgba(0,0,0,.28), transparent 50%), repeating-linear-gradient(90deg, transparent 0 calc(150px / var(--k, 1)), rgba(0,0,0,.08) calc(150px / var(--k, 1)) calc(152px / var(--k, 1))), var(--desk); border-radius: calc(8px / var(--k, 1)); box-shadow: 0 0 0 calc(3px / var(--k, 1)) var(--desk-edge); }
 .table-face { background: linear-gradient(rgba(0,0,0,.05), rgba(0,0,0,.3)), var(--desk-edge); }
 .leg { background: linear-gradient(90deg, rgba(0,0,0,.35), transparent 55%), var(--desk-edge); }
 
 /* ── Small link back to the scrolling site ────────────────────────── */
 .classic { right: 26px; bottom: 26px; font: 400 11.5px var(--mono); color: var(--hud-ink); opacity: .6; text-decoration: none; transition: opacity var(--fast); }
 .classic:hover { opacity: 1; text-decoration: underline; }
-@media (max-width: 1180px) { .classic { display: none; } }
+.w-mid .classic { display: none; }
 
 /* Changing theme crossfades the whole page once, instead of animating every surface */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: var(--ease); }
@@ -376,16 +379,14 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 .scene { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .scene.dragging { cursor: grabbing; }
 .scene.dragging .place { pointer-events: none; } /* nothing lights up or lifts while you drag across it */
-@media (max-width: 700px) {
-  .room[data-at="room"] .brand { transform: none; }
-  .brand { left: 14px; top: 14px; }
-  .brand h1 { font-size: 17px; }
-  .themes { right: 10px; top: 8px; padding: 3px; }
-  .themes button { padding: 6px 10px; font-size: 11.5px; }
-  .dock { bottom: 10px; justify-content: flex-start; }
-  .dock button { padding: 8px 12px; white-space: nowrap; }
-  .caption { bottom: 62px; padding: 9px 14px; border-radius: 16px; }
-  .caption b { font-size: 15px; }
-  .caption span { font-size: 12px; }
-  .place:not(.is-here):hover { --lift: 0px; box-shadow: none; } /* a tap would leave the hover glow stuck on */
-}
+.w-small .room[data-at="room"] .brand { transform: none; }
+.w-small .brand { left: 14px; top: 14px; }
+.w-small .brand h1 { font-size: 17px; }
+.w-small .themes { right: 10px; top: 8px; padding: 3px; }
+.w-small .themes button { padding: 6px 10px; font-size: 11.5px; }
+.w-small .dock { bottom: 10px; justify-content: flex-start; }
+.w-small .dock button { padding: 8px 12px; white-space: nowrap; }
+.w-small .caption { bottom: 62px; padding: 9px 14px; border-radius: 16px; }
+.w-small .caption b { font-size: 15px; }
+.w-small .caption span { font-size: 12px; }
+.w-small .place:not(.is-here):hover { --lift: 0px; box-shadow: none; } /* a tap would leave the hover glow stuck on */
