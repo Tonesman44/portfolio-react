@@ -112,7 +112,7 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 /* ── Window ───────────────────────────────────────────────────────── */
 .win { background: var(--ascii-bg); border: 24px solid var(--trim); box-shadow: 0 0 0 6px rgba(0,0,0,.3), 0 0 160px rgba(120, 170, 255, .16); }
 .win.is-here { cursor: pointer; }
-.win canvas { width: 100%; height: 100%; display: block; filter: brightness(calc(1 + var(--flash, 0) * .35)); }
+.win canvas { width: 100%; height: 100%; display: block; } /* the lightning is drawn into the canvas itself */
 .win::before, .win::after { content: ''; position: absolute; background: var(--trim); pointer-events: none; }
 .win::before { left: 50%; top: 0; bottom: 0; width: 16px; margin-left: -8px; }
 .win::after { top: 46%; left: 0; right: 0; height: 16px; }
@@ -375,6 +375,18 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 /* Changing theme crossfades the whole page once, instead of animating every surface */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: var(--ease); }
 
+/* Back to the room: always one obvious button away (Esc and tapping empty space also work) */
+.back { left: 26px; top: 76px; padding: 9px 16px; font: 600 13.5px var(--body); color: #f3ece0; }
+.hud.back { animation: rise .45s var(--ease) both; }
+.back:hover { background: rgba(28, 32, 36, .92); }
+.w-small .room:not([data-at="room"]) .brand { display: none; } /* on a phone the button takes the name's place */
+.w-small .back { left: 10px; top: 10px; padding: 10px 16px; font-size: 14px; }
+
+/* Phones: keep the 3D scene still apart from the window. Endless animations inside it (curtains,
+   bobbing labels) make iPhone Safari flicker; a computer handles them fine. */
+.touch .drape i, .touch .tag, .touch .tag i { animation: none; }
+.hud { touch-action: manipulation; }
+
 /* ── Dragging and phones ──────────────────────────────────────────── */
 .scene { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .scene.dragging { cursor: grabbing; }
@@ -384,9 +396,10 @@ html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; bac
 .w-small .brand h1 { font-size: 17px; }
 .w-small .themes { right: 10px; top: 8px; padding: 3px; }
 .w-small .themes button { padding: 6px 10px; font-size: 11.5px; }
-.w-small .dock { bottom: 10px; justify-content: flex-start; }
-.w-small .dock button { padding: 8px 12px; white-space: nowrap; }
-.w-small .caption { bottom: 62px; padding: 9px 14px; border-radius: 16px; }
+/* Every place fits on screen: two rows of four instead of a strip you have to scroll */
+.w-small .dock { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px) / var(--q, 1)); transform: none; max-width: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 5px; border-radius: 22px; overflow: visible; }
+.w-small .dock button { padding: 9px 2px; font-size: 12.5px; white-space: nowrap; }
+.w-small .caption { bottom: calc(98px + env(safe-area-inset-bottom, 0px) / var(--q, 1)); padding: 9px 14px; border-radius: 16px; }
 .w-small .caption b { font-size: 15px; }
 .w-small .caption span { font-size: 12px; }
 .w-small .place:not(.is-here):hover { --lift: 0px; box-shadow: none; } /* a tap would leave the hover glow stuck on */

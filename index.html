@@ -67,16 +67,18 @@
       if (!/[?&]classic\b/.test(location.search)) {
         var root = document.documentElement
         root.classList.add('room-intro')
+        var touch = matchMedia('(pointer: coarse)').matches
+        if (touch) root.classList.add('touch') // room.css keeps the 3D scene still on phones
         // Phones have very dense screens and little graphics memory, and the room is dozens of large
         // 3D surfaces: at full density it runs the phone out of memory and the browser kills the page.
         // So on touch screens the page is laid out bigger and shown scaled down, which draws everything
         // at about 1.5x density (still sharp) for a quarter of the memory. room.css scales the buttons
         // and labels back up by --q. Add ?q=2 to the address to try it on a computer.
         var forced = /[?&]q=([\d.]+)/.exec(location.search)
-        var q = forced ? +forced[1] : matchMedia('(pointer: coarse)').matches ? Math.min(2, devicePixelRatio / 1.5) : 1
+        var q = forced ? +forced[1] : touch ? Math.min(2, devicePixelRatio / 1.5) : 1
         if (q > 1.05) {
           var s = Math.round(1000 / q) / 1000
-          document.querySelector('meta[name=viewport]').content = 'initial-scale=' + s + ', minimum-scale=' + s + ', viewport-fit=cover'
+          document.querySelector('meta[name=viewport]').content = 'initial-scale=' + s + ', minimum-scale=' + s + ', maximum-scale=' + s + ', user-scalable=no, viewport-fit=cover'
           root.style.setProperty('--q', q)
           window.roomScale = q
         }

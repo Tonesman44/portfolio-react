@@ -41,11 +41,17 @@ export default function Room() {
   const paint = useRef(null), sceneNow = useRef(scene), flash = useRef(0), arrows = useRef(null)
   useEffect(() => { sceneNow.current = scene }, [scene])
 
-  // Redraw the window about 15 times a second; lightning briefly lights the room through --flash.
+  // Redraw the window about 15 times a second. Lightning brightens the patch of floor under the window
+  // through --flash, set on that one element: set on the whole room it restyles every surface, and
+  // phones flicker.
+  const spill = useRef(null)
   const tick = useCallback((t) => {
     if (!paint.current && canvasRef.current) paint.current = windowPainter(canvasRef.current)
     const f = paint.current?.(t, sceneNow.current) ?? 0
-    if (f !== flash.current) { flash.current = f; worldRef.current.style.setProperty('--flash', f) }
+    if (f === flash.current) return
+    flash.current = f
+    spill.current ??= worldRef.current.querySelector('.spill')
+    spill.current?.style.setProperty('--flash', f)
   }, [])
   useCamera({ sceneRef, worldRef, at, tick })
 
@@ -128,6 +134,7 @@ export default function Room() {
         <h1>{site.name}</h1>
         <p>{site.role} · {site.company}</p>
       </header>
+      {at !== 'room' && <button className="hud back pill" onClick={() => go('room')}>← Back to room</button>}
 
       <div className="hud caption pill" aria-live="polite">
         <b>{title}</b><span>{text}</span>
