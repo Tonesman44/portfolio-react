@@ -63,26 +63,33 @@
       .room-intro .curtain--go::after { transform: rotateY(112deg); }
     </style>
     <script>
-      // The scrolling site (?classic) keeps its own wipe; everything else gets the doors.
-      if (!/[?&]classic\b/.test(location.search)) {
-        var root = document.documentElement
-        root.classList.add('room-intro')
+      // Which version to show. It is decided here, before anything loads, and main.jsx reads it.
+      //   classic: the scrolling site. Phones and tablets get it, because iPhone Safari drops the
+      //            room's 3D layers when it runs low on memory (the room flickers out and back).
+      //            Anyone can ask for it with ?classic.
+      //   room:    the 3D room, for computers, or anywhere with ?room
+      ;(function () {
+        var search = location.search, root = document.documentElement
+        var has = function (k) { return new RegExp('[?&]' + k + '\\b').test(search) }
         var touch = matchMedia('(pointer: coarse)').matches
-        if (touch) root.classList.add('touch') // room.css keeps the 3D scene still on phones
-        // Phones have very dense screens and little graphics memory, and the room is dozens of large
-        // 3D surfaces: at full density it runs the phone out of memory and the browser kills the page.
-        // So on touch screens the page is laid out bigger and shown scaled down, which draws everything
-        // at about 1.5x density (still sharp) for a quarter of the memory. room.css scales the buttons
-        // and labels back up by --q. Add ?q=2 to the address to try it on a computer.
-        var forced = /[?&]q=([\d.]+)/.exec(location.search)
+        var view = has('classic') ? 'classic' : has('room') ? 'room' : touch ? 'classic' : 'room'
+        window.portfolioView = view
+        if (view === 'classic') return
+        root.classList.add('room-intro') // the room opens with the doors
+        if (touch) root.classList.add('touch') // room.css keeps the 3D scene still on touch screens
+        // The room is dozens of large 3D surfaces; at a phone's screen density that is more memory
+        // than it has. So on touch screens the page is laid out bigger and shown scaled down, which
+        // draws everything at about 1.5x density for a quarter of the memory. room.css scales the
+        // buttons and labels back up by --q. ?q=2 tries it on a computer.
+        var forced = /[?&]q=([\d.]+)/.exec(search)
         var q = forced ? +forced[1] : touch ? Math.min(2, devicePixelRatio / 1.5) : 1
         if (q > 1.05) {
-          var s = Math.round(1000 / q) / 1000
-          document.querySelector('meta[name=viewport]').content = 'initial-scale=' + s + ', minimum-scale=' + s + ', maximum-scale=' + s + ', user-scalable=no, viewport-fit=cover'
+          var sc = Math.round(1000 / q) / 1000
+          document.querySelector('meta[name=viewport]').content = 'initial-scale=' + sc + ', minimum-scale=' + sc + ', maximum-scale=' + sc + ', user-scalable=no, viewport-fit=cover'
           root.style.setProperty('--q', q)
           window.roomScale = q
         }
-      }
+      })()
     </script>
   </head>
   <body>

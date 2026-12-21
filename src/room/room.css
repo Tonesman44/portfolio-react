@@ -1,42 +1,4 @@
 /* The room. Everything is positioned in 3D with plain CSS transforms: see .p3. */
-/* ── Tokens: one easing, two durations, used everywhere ───────────── */
-:root {
-  --ease: cubic-bezier(.22, 1, .36, 1);
-  --fast: .2s;
-  --slow: .5s;
-  --display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
-  --body: 'Schibsted Grotesk', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
-}
-[data-theme="rain"] {
-  --void: #0a0f12;
-  --wall: #21363c; --wall-side: #1a2c32; --ceil: #121c20;
-  --floor-a: #4a3426; --floor-b: #3d2a1f; --rug: #7a2f2a; --rug-2: #d9b36a;
-  --desk: #6b4630; --desk-edge: #4e3222; --trim: #2b1d14; --frame: #2b1d14;
-  --curtain: #a8742e; --spill: rgba(130, 170, 255, .13); --lamp: rgba(255, 190, 110, .5);
-  --accent: #ffb454; --glow: rgba(255, 180, 84, .35);
-  --card: #f4efe6; --card-ink: #231c17; --card-dim: #6a5d52;
-  --cork: #a9794c; --shelf: #5b3a27; --shelf-in: #24160e;
-  --screen: #0d1317; --screen-2: #151e24; --screen-ink: #e8edf0; --screen-dim: #8a9aa5;
-  --hud-ink: #f3ece0; --ascii-bg: #04070c; --leaf: #3f8f5a;
-  --g1: #a8433b; --g2: #c0733a; --g3: #b9933a; --g4: #3b7f86; --g5: #6f5596; --g6: #56824f;
-  --light: radial-gradient(38% 47% at 60% 12%, rgba(255, 176, 92, .2), transparent 70%);
-}
-[data-theme="golden"] {
-  --void: #d8c6a8;
-  --wall: #eadcc4; --wall-side: #dccbae; --ceil: #f4ecdc;
-  --floor-a: #c2915f; --floor-b: #b58355; --rug: #2f5d62; --rug-2: #f0d9a8;
-  --desk: #9a6a44; --desk-edge: #7a5133; --trim: #f7f1e4; --frame: #6d4a2d;
-  --curtain: #f6eedd; --spill: rgba(255, 196, 120, .4); --lamp: transparent;
-  --accent: #c8442b; --glow: rgba(200, 68, 43, .3);
-  --card: #fffaf0; --card-ink: #2a1f16; --card-dim: #7a6a58;
-  --cork: #c79a66; --shelf: #a87649; --shelf-in: #5d3f27;
-  --screen: #14171c; --screen-2: #1e232a; --screen-ink: #eef1f4; --screen-dim: #97a2ad;
-  --hud-ink: #2a1f16; --ascii-bg: #1a1026; --leaf: #4f9a55;
-  --g1: #c8442b; --g2: #d98a3d; --g3: #c9a23f; --g4: #2f7f86; --g5: #6f5596; --g6: #5f8a4e;
-  --light: linear-gradient(115deg, rgba(255, 196, 120, .5), transparent 55%);
-}
-
 :where(.room), :where(.room) *, :where(.room) *::before, :where(.room) *::after { box-sizing: border-box; }
 html.room-on, html.room-on body { margin: 0; height: 100%; overflow: hidden; background: var(--void); }
 .room { color: var(--hud-ink); font-family: var(--body); line-height: normal; -webkit-font-smoothing: antialiased; }

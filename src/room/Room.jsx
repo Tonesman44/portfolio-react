@@ -4,29 +4,17 @@ import '@fontsource-variable/fraunces'
 import '@fontsource-variable/fraunces/wght-italic.css'
 import '@fontsource/jetbrains-mono/latin-400.css'
 import '@fontsource/jetbrains-mono/latin-600.css'
+import './tokens.css'
 import './room.css'
 import { site } from '../data/site.js'
 import { viewOnce } from '../lib/visits.js'
 import { LEVEL, ORDER, SCENES, SKILLS, SPOTS, THEMES, THEME_SCENE } from './content.js'
 import { windowPainter } from './codeArt.js'
 import { useCamera } from './useCamera.js'
+import { liftCurtain } from './curtain.js'
 import World from './World.jsx'
 
 const fromHash = () => { const id = location.hash.slice(1); return SPOTS[id] ? id : 'room' }
-
-// The intro is plain HTML in index.html (a pair of closed doors), so it covers the page until the
-// room is drawn. Opening them is one class; the camera walks in through them at the same time.
-function liftCurtain() {
-  const el = document.getElementById('curtain')
-  if (!el) return
-  const lift = () => {
-    el.classList.add('curtain--go')
-    setTimeout(() => el.remove(), 1700)
-  }
-  // Two frames so the room is painted under the curtain first; the timer covers a background tab.
-  requestAnimationFrame(() => requestAnimationFrame(lift))
-  setTimeout(lift, 400)
-}
 
 /* The whole portfolio as one room. `at` is the spot the camera is looking at; everything else
    (which project is open, which book is picked) lives in the piece that owns it. */

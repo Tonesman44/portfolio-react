@@ -5,10 +5,14 @@ import '@fontsource/schibsted-grotesk/latin-500'
 import '@fontsource/schibsted-grotesk/latin-700'
 import { startAnalytics } from './lib/visits.js'
 
-// Two ways to see the portfolio: the 3D room, or the older scrolling site for anyone who adds
-// ?classic to the address. Each is loaded on demand, so its styles never reach the other one.
-const wantsClassic = new URLSearchParams(location.search).has('classic')
-const load = wantsClassic ? () => import('./App.jsx') : () => import('./room/Room.jsx')
+// Two ways to see the portfolio, picked by the script in index.html: the 3D room on computers,
+// and the scrolling site on phones and tablets (or anywhere with ?classic). Each loads on demand,
+// so its styles never reach the other.
+const views = {
+  classic: () => import('./App.jsx'),
+  room: () => import('./room/Room.jsx'),
+}
+const load = views[window.portfolioView] || views.room
 
 startAnalytics()
 

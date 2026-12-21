@@ -78,3 +78,64 @@ export const LEVEL = ['', 'Learning', 'Comfy', 'Solid', 'Strong', 'Main']
 export const THEMES = { rain: 'Rainy night', golden: 'Golden hour' }
 export const SCENES = { rain: 'Rain', sunset: 'Sunset', snow: 'Snow', garden: 'Garden', code: 'Code rain' }
 export const THEME_SCENE = { rain: 'rain', golden: 'sunset' } // the view each theme opens with
+
+// The full resume, same wording as the PDF in /public. Update both together.
+export const RESUME = {
+  education: {
+    head: 'Temple University', where: 'Philadelphia, PA · GPA 3.5 / 4.0 · May 2026',
+    lines: [
+      ['', 'Bachelor of Science in Information Science & Technology'],
+      ['Relevant coursework', 'Data Structures, Program Design and Abstraction, Component-Based Software Design, Database Management Systems, Computer Architecture, Operating Systems and Networking, Mathematical Concepts in Computing, Problem Solving and Programming in Python, Calculus I, Cybercrime.'],
+      ['Activities', 'Founding Father, Phi Mu Delta Temple University chapter.'],
+    ],
+  },
+  skills: [
+    ['Programming languages', 'JavaScript, TypeScript, C#, Java, Python, SQL, Luau, HTML, CSS/SASS'],
+    ['Additional technologies', 'React, Angular, Ionic, .NET, ASP.NET Core, EF Core, PostgreSQL, Docker, Redux, Node.js, Cypress, Jest, CircleCI, Postman, AWS, Git, Figma, REST APIs, Vercel, Claude Code, Cursor'],
+    ['Certifications', 'Project Management (Harvard ManageMentor), Microsoft Technology Associate: Security Fundamentals, Cypress: Web Automation Testing, Modern React with Redux, JavaScript: Understanding the Weird Parts, SASS Workflow (Udemy)'],
+  ],
+  experience: [
+    { head: 'Full Stack Engineer – Excellis Interactive', where: 'King of Prussia, PA · June 2025 – Present', bullets: [
+      'Build and ship full-stack CRM applications end to end, turning BRDs and Figma or Vercel designs into .NET APIs and Angular front ends.',
+      'Develop cross-platform web and mobile applications with Ionic and Angular on a .NET backend, covering data model and API design through to the responsive UI.',
+      'Own ongoing support for 6 legacy codebases: triaging fix requests, debugging production issues, and delivering changes without disrupting live users.',
+      'Helped build a suite of AI skills that draft BRDs, review them for gaps, and generate development tickets, cutting the time from business request to sprint-ready work.',
+      'Work directly with stakeholders, designers, and developers through sprint planning, code reviews, and daily standups to keep delivery predictable and quality high.',
+    ] },
+    { head: 'Software Engineer Intern – Suitable.co', where: 'Philadelphia, PA · April 2023 – August 2024', bullets: [
+      'Wrote comprehensive Cypress end-to-end and Jest unit tests across the platform, expanding coverage of critical user flows and catching regressions before release.',
+      'Converted legacy Angular components into modern React components, modernizing the front-end codebase while preserving existing functionality.',
+      'Configured and optimized CircleCI pipelines to streamline builds, including an automated system to rerun failed tests that reduced false failures and improved pipeline reliability.',
+      'Built new REST APIs modeled on existing endpoints, using Postman to test requests, validate responses, and document behavior for the team.',
+      'Implemented a scheduling system to automatically delete unused AWS resources, reducing monthly cloud spend.',
+      'Partnered with senior developers in daily code reviews to design test cases and improve overall code quality.',
+    ] },
+  ],
+  leadership: [
+    { head: 'Head of Competitive Operations – Temple University Esports', where: 'Philadelphia, PA · Marvel Rivals Player', bullets: [
+      'Directed competitive operations across multiple esports teams, managing game-specific team leads on recruitment, scheduling, and player development.',
+      'Organized and hosted a collegiate LAN tournament in Center City Philadelphia, bringing together teams from multiple schools.',
+      'Competed on the Marvel Rivals roster that won the 2026 NECC Division II National Championship.',
+    ] },
+  ],
+  projects: [
+    { head: 'Movie Club Video – Personal Project', where: 'movieclubvideo.netlify.app · Angular, ASP.NET Core, PostgreSQL', bullets: [
+      'Built and deployed a full-stack site for my movie club: Angular front end, ASP.NET Core 10 API, EF Core, and PostgreSQL on Neon.',
+      'Implemented cookie auth and role-based permissions with ASP.NET Core Identity, a server-side TMDB integration for 148 films, an admin panel, and 120+ xUnit integration tests running in GitHub Actions CI.',
+    ] },
+    { head: 'Brainrot Brawl – Personal Project', where: 'Published on Roblox · Luau, Roblox Studio', bullets: [
+      'Built and published a multiplayer Roblox arena fighter with 15 fighters, six hazard maps, and AI bots in 46K+ lines of Luau.',
+      'Wrote server-authoritative combat and a coin and Robux economy with daily missions and capsule rolls, persisted with DataStores.',
+    ] },
+    { head: 'ActiveStaysPlanned – Temple University', where: 'Philadelphia, PA · ASP.NET Core MVC, C#', bullets: [
+      'Built an Expedia-style booking app with a working checkout, migrating it from Web Forms to ASP.NET Core MVC with a partner.',
+    ] },
+  ],
+}
+
+// The About copy, shared by the frames on the wall and the phone page
+export const ABOUT = {
+  heading: 'Engineer by day, operator by night',
+  intro: 'I’m a full stack engineer at Excellis Interactive and a 2026 graduate of Temple University. I work across the whole stack: .NET APIs, Angular and Ionic front ends, and the AI tooling that takes our team from a business request to sprint-ready tickets.',
+  facts: [['Now', 'Full stack engineer, Excellis Interactive'], ['Before', 'Software engineer intern, Suitable'], ['Side quests', 'Movie Club Video and Brainrot Brawl']],
+}
