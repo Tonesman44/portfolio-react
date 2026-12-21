@@ -40,7 +40,32 @@
       .curtain--go { transform: translate3d(130vw, 0, 0) skewX(-12deg); }
       @keyframes curtain-pulse { from { opacity: .55; } to { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) { .curtain { display: none; } }
+
+      /* The room's intro: the same element becomes a pair of doors that swing open as you walk in. */
+      .room-intro, .room-intro body { background: #0a0f12; }
+      .room-intro .curtain {
+        inset: 0; display: block; background: none; box-shadow: none; transform: none;
+        perspective: 1600px; transition: opacity .5s ease 1s;
+      }
+      .room-intro .curtain__mark { display: none; }
+      .room-intro .curtain::before, .room-intro .curtain::after {
+        content: ''; position: absolute; top: 0; bottom: 0; width: 50.2%;
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, .45), transparent 40%),
+          repeating-linear-gradient(90deg, #4a3426 0 138px, #3a281d 138px 141px);
+        box-shadow: inset 0 0 0 18px #2b1d14, inset 0 0 0 21px rgba(255, 180, 84, .18), inset 0 0 160px rgba(0, 0, 0, .55);
+        transition: transform 1.5s cubic-bezier(.6, 0, .2, 1); will-change: transform;
+      }
+      .room-intro .curtain::before { left: 0; transform-origin: left center; border-right: 2px solid #ffb454; }
+      .room-intro .curtain::after { right: 0; transform-origin: right center; border-left: 2px solid #ffb454; background-position: right; }
+      .room-intro .curtain--go { transform: none; opacity: 0; }
+      .room-intro .curtain--go::before { transform: rotateY(-112deg); }
+      .room-intro .curtain--go::after { transform: rotateY(112deg); }
     </style>
+    <script>
+      // The scrolling site (?classic) keeps its own wipe; everything else gets the doors.
+      if (!/[?&]classic\b/.test(location.search)) document.documentElement.classList.add('room-intro')
+    </script>
   </head>
   <body>
     <div id="curtain" class="curtain" aria-hidden="true"><span class="curtain__mark">AF</span></div>

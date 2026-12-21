@@ -38,7 +38,7 @@ export function useCamera({ sceneRef, worldRef, at, tick }) {
   useEffect(() => {
     const scene = sceneRef.current, world = worldRef.current
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const st = state.current = { P: 1000, at: 'room', fresh: true, pan: { x: 0, y: 0 }, s: [0, -900, 2600, -16, 0], v: [0, 0, 0, 0, 0], t: [0, 0, 0, 0, 0], mouse: { x: 0, y: 0, sx: 0, sy: 0 } } // x, y, z, tilt, turn
+    const st = state.current = { P: 1000, at: 'room', fresh: true, pan: { x: 0, y: 0 }, s: [0, 150, 4300, 0, 0], v: [0, 0, 0, 0, 0], t: [0, 0, 0, 0, 0], mouse: { x: 0, y: 0, sx: 0, sy: 0 } } // x, y, z, tilt, turn
 
     st.aim = () => {
       const { s, d, lim, back, right, down } = st.frame, pan = st.pan
@@ -57,6 +57,8 @@ export function useCamera({ sceneRef, worldRef, at, tick }) {
       if (reduce) { st.s = [...st.t]; st.v.fill(0) }
     }
     st.layout()
+    // Start outside the doorway at eye level, already moving, so the first thing you do is walk in
+    if (!reduce) st.v[2] = -900
 
     let raf, last = performance.now(), clock = 0, shown = ''
     const r = (n) => Math.round(n * 100) / 100
