@@ -63,7 +63,8 @@ Shared pieces live in `src/components/`: `Cut.jsx` (the stinger cut used by ever
 
 ### Project media
 
-- **Gameplay clips** (Brainrot Brawl) are in `public/video/` as web-ready H.264 (1280x720, 30 fps). Poster frames and stills are in `src/assets/projects/brainrot/`. To add a clip, drop the mp4 in `public/video/`, a poster frame in the assets folder, and add an entry to the project's `media.clips` in `src/data/projects.js`.
+- **Bozo Bash trailer and key art**: the trailer is `public/video/bozo-bash-trailer.mp4` and the site images are in `src/assets/projects/bozobash/`. Full-size icons, thumbnails and the render scripts are kept outside the repo, in a local `promo/bozo-bash/` folder. They are Blender renders of the game’s own models, not gameplay capture.
+- **Gameplay clips** (Bozo Bash, recorded when it was called Brainrot Brawl) are in `public/video/` as web-ready H.264 (1280x720, 30 fps). Poster frames and stills are in `src/assets/projects/brainrot/`. To add a clip, drop the mp4 in `public/video/`, a poster frame in the assets folder, and add an entry to the project's `media.clips` in `src/data/projects.js`.
 - **Screenshots** are in `src/assets/projects/<slug>/` (1440x900 works best, 16:10 frame). Import them in `src/data/projects.js` and add a slide with `image`.
 - **Mock screens** are React components in `src/components/AppMock.jsx`. A slide with `mock: 'pet-browse'` renders that screen inside the browser frame instead of an image.
 

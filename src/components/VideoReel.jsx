@@ -57,7 +57,7 @@ export default function VideoReel({ clips, stills = [] }) {
                 onClick={toggle}
                 aria-label={clip.title}
               />
-              <span className="reel__live"><i />{playing ? 'Gameplay' : 'Paused'}</span>
+              <span className="reel__live"><i />{playing ? clip.label || 'Gameplay' : 'Paused'}</span>
               <div className="reel__controls">
                 <button onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}>{playing ? <FaPause /> : <FaPlay />}</button>
                 <button onClick={() => setMuted((m) => !m)} aria-label={muted ? 'Unmute' : 'Mute'}>{muted ? <FaVolumeXmark /> : <FaVolumeHigh />}</button>
@@ -75,8 +75,8 @@ export default function VideoReel({ clips, stills = [] }) {
         </span>
         <AnimatePresence mode="wait">
           <motion.div key={showStills ? 'stills' : clip.src} className="reel__text" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.2 }}>
-            <h4>{showStills ? 'Screenshots' : clip.title}</h4>
-            <p>{showStills ? 'Cover art, the lobby, and Monster Manor.' : clip.caption}</p>
+            <h4>{showStills ? 'Key art' : clip.title}</h4>
+            <p>{showStills ? 'Rendered from the in-game models and arenas.' : clip.caption}</p>
           </motion.div>
         </AnimatePresence>
       </div>

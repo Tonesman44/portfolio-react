@@ -62,7 +62,7 @@ const facts = [
   ['Now', 'Full stack engineer, Excellis Interactive'],
   ['Before', 'Software engineer intern, Suitable'],
   ['School', 'B.S. Information Science and Technology, Temple, 2026'],
-  ['Side quests', 'Movie Club Video and Brainrot Brawl'],
+  ['Side quests', 'Movie Club Video and Bozo Bash'],
 ]
 
 const mosaic = [

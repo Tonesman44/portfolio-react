@@ -61,16 +61,16 @@ export const SOUVENIRS = [
 const S = (name, level, group, used) => ({ name, level, group, used })
 export const SKILLS = [
   S('JavaScript', 5, 1, 'Suitable, Excellis, the Fairmount Dog Co. site, and this portfolio.'), S('TypeScript', 4, 1, 'Angular and Ionic apps at Excellis, and the Movie Club Video front end.'),
-  S('C#', 4, 1, '.NET APIs at Excellis, the Movie Club Video API, and ActiveStaysPlanned.'), S('Luau', 4, 1, '46K+ lines across the client and server of Brainrot Brawl.'),
+  S('C#', 4, 1, '.NET APIs at Excellis, the Movie Club Video API, and ActiveStaysPlanned.'), S('Luau', 4, 1, '59K+ lines across the client and server of Bozo Bash.'),
   S('SQL', 4, 1, 'CRM data models at Excellis, PostgreSQL for Movie Club Video, SQL Server for ActiveStaysPlanned.'), S('Java', 3, 1, 'Temple coursework in data structures and program design.'),
-  S('Python', 3, 1, 'Scripting, and the sync tool that keeps Brainrot Brawl’s Lua in git.'), S('HTML', 5, 1, 'Every front end I have shipped.'), S('CSS / Sass', 5, 1, 'Responsive UI at Excellis and Suitable, and the design systems for my own sites.'),
+  S('Python', 3, 1, 'Scripting, and the sync tool that keeps Bozo Bash’s Lua in git.'), S('HTML', 5, 1, 'Every front end I have shipped.'), S('CSS / Sass', 5, 1, 'Responsive UI at Excellis and Suitable, and the design systems for my own sites.'),
   S('React', 4, 2, 'Angular-to-React migration at Suitable, Fairmount Dog Co., and this portfolio.'), S('Angular', 4, 2, 'CRM front ends at Excellis, Movie Club Video on Angular 22, legacy components at Suitable.'),
   S('Ionic', 3, 2, 'Cross-platform mobile apps at Excellis.'), S('.NET', 4, 2, 'Backend APIs at Excellis and the ASP.NET Core 10 API behind Movie Club Video.'),
-  S('ASP.NET MVC', 4, 2, 'The ActiveStaysPlanned migration from Web Forms.'), S('Roblox engine', 4, 2, 'Client-server architecture, DataStores, and MarketplaceService for Brainrot Brawl.'),
+  S('ASP.NET MVC', 4, 2, 'The ActiveStaysPlanned migration from Web Forms.'), S('Roblox engine', 4, 2, 'Client-server architecture, DataStores, and MarketplaceService for Bozo Bash.'),
   S('Motion', 4, 2, 'Orchestrated animation on Fairmount Dog Co. and this site.'), S('Redux', 3, 2, 'State management in React apps at Suitable.'), S('Node.js', 3, 2, 'Build tooling and scripts.'),
   S('Cypress', 4, 3, 'End-to-end coverage of critical flows at Suitable.'), S('Jest', 4, 3, 'Unit tests across the Suitable platform.'), S('CircleCI', 3, 3, 'Pipelines and the automated test rerun system at Suitable.'), S('Postman', 4, 3, 'Testing and documenting REST APIs at Suitable.'),
   S('AWS', 3, 4, 'Automated cleanup of unused resources at Suitable.'), S('Git', 5, 4, 'Daily, everywhere.'), S('REST APIs', 4, 4, 'Designed at Excellis, built at Suitable, TMDB and Yelp in my own projects.'), S('Figma', 3, 4, 'Turning designs into Angular UI at Excellis.'), S('Vercel', 3, 4, 'Design handoff and prototypes at Excellis.'),
-  S('Claude Code', 4, 5, 'Building AI skills that draft and review BRDs at Excellis, and a daily pair on Brainrot Brawl.'), S('Cursor', 4, 5, 'Day-to-day AI-assisted development.'),
+  S('Claude Code', 4, 5, 'Building AI skills that draft and review BRDs at Excellis, and a daily pair on Bozo Bash.'), S('Cursor', 4, 5, 'Day-to-day AI-assisted development.'),
   S('Agile sprints', 4, 6, 'Sprint planning and standups at Excellis and Suitable.'), S('Code review', 4, 6, 'Daily reviews with senior devs at Suitable, peers at Excellis.'), S('Prod support', 4, 6, 'Six legacy codebases at Excellis.'),
 ]
 export const LEVEL = ['', 'Learning', 'Comfy', 'Solid', 'Strong', 'Main']
@@ -123,8 +123,8 @@ export const RESUME = {
       'Built and deployed a full-stack site for my movie club: Angular front end, ASP.NET Core 10 API, EF Core, and PostgreSQL on Neon.',
       'Implemented cookie auth and role-based permissions with ASP.NET Core Identity, a server-side TMDB integration for 148 films, an admin panel, and 120+ xUnit integration tests running in GitHub Actions CI.',
     ] },
-    { head: 'Brainrot Brawl – Personal Project', where: 'Published on Roblox · Luau, Roblox Studio', bullets: [
-      'Built and published a multiplayer Roblox arena fighter with 15 fighters, six hazard maps, and AI bots in 46K+ lines of Luau.',
+    { head: 'Bozo Bash – Personal Project', where: 'Published on Roblox · Luau, Roblox Studio', bullets: [
+      'Built and published a multiplayer Roblox arena fighter with 22 fighters, seven hazard maps, and AI bots in 59K+ lines of Luau.',
       'Wrote server-authoritative combat and a coin and Robux economy with daily missions and capsule rolls, persisted with DataStores.',
     ] },
     { head: 'ActiveStaysPlanned – Temple University', where: 'Philadelphia, PA · ASP.NET Core MVC, C#', bullets: [
@@ -137,5 +137,5 @@ export const RESUME = {
 export const ABOUT = {
   heading: 'Engineer by day, operator by night',
   intro: 'I’m a full stack engineer at Excellis Interactive and a 2026 graduate of Temple University. I work across the whole stack: .NET APIs, Angular and Ionic front ends, and the AI tooling that takes our team from a business request to sprint-ready tickets.',
-  facts: [['Now', 'Full stack engineer, Excellis Interactive'], ['Before', 'Software engineer intern, Suitable'], ['Side quests', 'Movie Club Video and Brainrot Brawl']],
+  facts: [['Now', 'Full stack engineer, Excellis Interactive'], ['Before', 'Software engineer intern, Suitable'], ['Side quests', 'Movie Club Video and Bozo Bash']],
 }

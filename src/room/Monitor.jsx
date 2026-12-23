@@ -3,9 +3,10 @@ import { projects } from '../data/projects.js'
 import { caseStudies } from '../data/caseStudies.js'
 import { Out } from './Plane.jsx'
 
-// Reels become a cover plus one slide per clip; slide decks keep only real screenshots.
+// Reels become a cover, the clips, and any titled stills; slide decks keep only real screenshots.
 const slidesOf = (p) => p.media.type === 'reel'
-  ? [{ image: p.media.cover, title: p.title, caption: p.tagline }, ...p.media.clips.map((c) => ({ image: c.poster, title: c.title, caption: c.caption, video: c.src }))]
+  ? [{ image: p.media.cover, title: p.title, caption: p.tagline }, ...p.media.clips.map((c) => ({ image: c.poster, title: c.title, caption: c.caption, video: c.src, sound: c.sound })),
+    ...(p.media.stills || []).filter((s) => s.caption).map((s) => ({ image: s.src, title: s.title, caption: s.caption }))]
   : p.media.slides.filter((s) => s.image)
 
 const Stats = ({ list }) => (
@@ -20,9 +21,9 @@ function Screens({ p, n, setN, playing, setPlaying }) {
     <>
       <div className="shot">
         {playing && s.video
-          ? <video src={s.video} poster={s.image} controls autoPlay muted playsInline />
+          ? <video src={s.video} poster={s.image} controls autoPlay muted={!s.sound} playsInline />
           : <img src={s.image} alt={s.title} />}
-        {!playing && s.video && <button className="play" onClick={() => setPlaying(true)}>▶ Play clip</button>}
+        {!playing && s.video && <button className="play" onClick={() => setPlaying(true)}>▶ {s.sound ? 'Play trailer' : 'Play clip'}</button>}
         <button className="arrow prev" aria-label="Previous screen" onClick={() => step(-1)}>‹</button>
         <button className="arrow next" aria-label="Next screen" onClick={() => step(1)}>›</button>
       </div>

@@ -41,16 +41,16 @@ const FUN = [
 const S = (n, lv, g, used) => ({ n, lv, g, used })
 const SKILLS = [
   S('JavaScript', 5, 1, 'Suitable, Excellis, the Fairmount Dog Co. site, and this portfolio.'), S('TypeScript', 4, 1, 'Angular and Ionic apps at Excellis, and the Movie Club Video front end.'),
-  S('C#', 4, 1, '.NET APIs at Excellis, the Movie Club Video API, and ActiveStaysPlanned.'), S('Luau', 4, 1, '46K+ lines across the client and server of Brainrot Brawl.'),
+  S('C#', 4, 1, '.NET APIs at Excellis, the Movie Club Video API, and ActiveStaysPlanned.'), S('Luau', 4, 1, '59K+ lines across the client and server of Bozo Bash.'),
   S('SQL', 4, 1, 'CRM data models at Excellis, PostgreSQL for Movie Club Video, SQL Server for ActiveStaysPlanned.'), S('Java', 3, 1, 'Temple coursework in data structures and program design.'),
-  S('Python', 3, 1, 'Scripting, and the sync tool that keeps Brainrot Brawl’s Lua in git.'), S('HTML', 5, 1, 'Every front end I have shipped.'), S('CSS / Sass', 5, 1, 'Responsive UI at Excellis and Suitable, and the design systems for my own sites.'),
+  S('Python', 3, 1, 'Scripting, and the sync tool that keeps Bozo Bash’s Lua in git.'), S('HTML', 5, 1, 'Every front end I have shipped.'), S('CSS / Sass', 5, 1, 'Responsive UI at Excellis and Suitable, and the design systems for my own sites.'),
   S('React', 4, 2, 'Angular-to-React migration at Suitable, Fairmount Dog Co., and this portfolio.'), S('Angular', 4, 2, 'CRM front ends at Excellis, Movie Club Video on Angular 22, legacy components at Suitable.'),
   S('Ionic', 3, 2, 'Cross-platform mobile apps at Excellis.'), S('.NET', 4, 2, 'Backend APIs at Excellis and the ASP.NET Core 10 API behind Movie Club Video.'),
-  S('ASP.NET MVC', 4, 2, 'The ActiveStaysPlanned migration from Web Forms.'), S('Roblox engine', 4, 2, 'Client-server architecture, DataStores, and MarketplaceService for Brainrot Brawl.'),
+  S('ASP.NET MVC', 4, 2, 'The ActiveStaysPlanned migration from Web Forms.'), S('Roblox engine', 4, 2, 'Client-server architecture, DataStores, and MarketplaceService for Bozo Bash.'),
   S('Motion', 4, 2, 'Orchestrated animation on Fairmount Dog Co. and this site.'), S('Redux', 3, 2, 'State management in React apps at Suitable.'), S('Node.js', 3, 2, 'Build tooling and scripts.'),
   S('Cypress', 4, 3, 'End-to-end coverage of critical flows at Suitable.'), S('Jest', 4, 3, 'Unit tests across the Suitable platform.'), S('CircleCI', 3, 3, 'Pipelines and the automated test rerun system at Suitable.'), S('Postman', 4, 3, 'Testing and documenting REST APIs at Suitable.'),
   S('AWS', 3, 4, 'Automated cleanup of unused resources at Suitable.'), S('Git', 5, 4, 'Daily, everywhere.'), S('REST APIs', 4, 4, 'Designed at Excellis, built at Suitable, TMDB and Yelp in my own projects.'), S('Figma', 3, 4, 'Turning designs into Angular UI at Excellis.'), S('Vercel', 3, 4, 'Design handoff and prototypes at Excellis.'),
-  S('Claude Code', 4, 5, 'Building AI skills that draft and review BRDs at Excellis, and a daily pair on Brainrot Brawl.'), S('Cursor', 4, 5, 'Day-to-day AI-assisted development.'),
+  S('Claude Code', 4, 5, 'Building AI skills that draft and review BRDs at Excellis, and a daily pair on Bozo Bash.'), S('Cursor', 4, 5, 'Day-to-day AI-assisted development.'),
   S('Agile sprints', 4, 6, 'Sprint planning and standups at Excellis and Suitable.'), S('Code review', 4, 6, 'Daily reviews with senior devs at Suitable, peers at Excellis.'), S('Prod support', 4, 6, 'Six legacy codebases at Excellis.'),
 ]
 const LEVEL = ['', 'Learning', 'Comfy', 'Solid', 'Strong', 'Main']
@@ -116,7 +116,7 @@ world.innerHTML = [
     <figure class="frame photo"><img id="me" src="${A}photos/profile.jpg" alt="Antonio Fabrizio"><canvas id="meAscii" width="252" height="352" aria-hidden="true"></canvas><figcaption>hover: photo → code</figcaption></figure>
     <div class="frame"><h2>Engineer by day, operator by night</h2>
       <p>I’m a full stack engineer at Excellis Interactive and a 2026 graduate of Temple University. I work across the whole stack: .NET APIs, Angular and Ionic front ends, and the AI tooling that takes our team from a business request to sprint-ready tickets.</p>
-      <dl><dt>Now</dt><dd>Full stack engineer, Excellis Interactive</dd><dt>Before</dt><dd>Software engineer intern, Suitable</dd><dt>Side quests</dt><dd>Movie Club Video and Brainrot Brawl</dd></dl></div>
+      <dl><dt>Now</dt><dd>Full stack engineer, Excellis Interactive</dd><dt>Before</dt><dd>Software engineer intern, Suitable</dd><dt>Side quests</dt><dd>Movie Club Video and Bozo Bash</dd></dl></div>
     <div class="frame"><div class="cred"><small>Champion</small><b>2026 NECC Division II Nationals</b><span>Marvel Rivals · Temple Esports</span>${out(site.necc, 'See the bracket ↗')}</div>
       <div class="cred"><small>Degree</small><b>Temple University</b><span>B.S. Information Science and Technology · 2026</span></div></div>`),
   pl('ledge', { x: 560, y: -356, z: -2362, w: 1260, h: 76, rx: 90 }),
@@ -156,7 +156,7 @@ world.innerHTML = [
     <ul><li>Directed competitive operations across multiple teams and hosted a collegiate LAN tournament.</li></ul>
     <h3>Projects</h3>
     <p><b>Movie Club Video</b> · Angular 22, ASP.NET Core 10, PostgreSQL. 148 club picks, 120+ API integration tests.</p>
-    <p><b>Brainrot Brawl</b> · Luau, Roblox Studio. 15 fighters, 6 arenas, 46K+ lines.</p>
+    <p><b>Bozo Bash</b> · Luau, Roblox Studio. 22 fighters, 7 arenas, 59K+ lines.</p>
     <h3>Education</h3>
     <h4>Temple University <em>2026</em></h4><p>B.S. Information Science and Technology · GPA 3.5 / 4.0</p>
     <h3>Skills</h3><p style="max-width:300px">JavaScript, TypeScript, C#, SQL, Luau, React, Angular, Ionic, .NET, Cypress, Jest, AWS, Git, Claude Code</p>

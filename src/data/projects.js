@@ -4,14 +4,17 @@
 //   media.type = 'slides' -> screenshots (image) or rendered mock screens (mock)
 // Drop new screenshots in src/assets/projects/<slug>/ and import them below.
 // ─────────────────────────────────────────────────────────────
-import brCover from '../assets/projects/brainrot/cover.jpg'
+import bbClash from '../assets/projects/bozobash/clash.jpg'
+import bbTrailer from '../assets/projects/bozobash/trailer.jpg'
+import bbRoster from '../assets/projects/bozobash/roster.jpg'
+import bbManor from '../assets/projects/bozobash/manor.jpg'
+import bbWinter from '../assets/projects/bozobash/winter.jpg'
+import bbSpace from '../assets/projects/bozobash/space.jpg'
+// Real gameplay, recorded before the game was renamed from Brainrot Brawl
 import br1a from '../assets/projects/brainrot/clip-1-a.jpg'
-import br1b from '../assets/projects/brainrot/clip-1-b.jpg'
-import br2a from '../assets/projects/brainrot/clip-2-a.jpg'
 import br2c from '../assets/projects/brainrot/clip-2-c.jpg'
 import br3b from '../assets/projects/brainrot/clip-3-b.jpg'
 import br4a from '../assets/projects/brainrot/clip-4-a.jpg'
-import br4b from '../assets/projects/brainrot/clip-4-b.jpg'
 
 import fmHero from '../assets/projects/fairmount/hero.jpg'
 import fmServices from '../assets/projects/fairmount/services.jpg'
@@ -93,11 +96,11 @@ export const projects = [
     },
   },
   {
-    slug: 'brainrot-brawl',
-    title: 'Brainrot Brawl',
+    slug: 'bozo-bash',
+    title: 'Bozo Bash',
     kicker: 'Roblox arena fighter, live now',
     context: 'Solo project. Published on Roblox',
-    tagline: 'A chaotic three-stock arena fighter with 15 fighters, six hazard-filled maps, and a full coin and Robux economy.',
+    tagline: 'A chaotic three-stock arena fighter with 22 fighters, seven hazard-filled maps, and a full coin and Robux economy.',
     stack: ['Luau', 'Roblox Studio', 'Client / server model', 'DataStoreService', 'MarketplaceService', 'Python + Node tooling'],
     summary:
       'Players pick a fighter, vote on a map and mode, and fight until one is left standing. Every fighter has a click combo, two specials, and an ultimate that charges as you land hits. Between rounds there is a lobby with shops, daily missions, capsule rolls, a parkour tower, and a Hall of Champions.',
@@ -106,36 +109,37 @@ export const projects = [
       'Clients and the server talk over RemoteEvents and RemoteFunctions, and the server validates every hit, purchase, and roll. The source lives in git as plain .lua files, kept in sync with the .rbxmx model by a Python and Node tool I wrote for the repo.',
     ],
     highlights: [
-      '15 fighters, each with a combo, two specials, an ultimate, alternate skins, and variant finishes',
-      'Six arenas with scripted hazards: lava eruptions, a vanishing halo, a giant phone that swipes you off, a haunted house that eats you, and a midnight pizzeria',
+      '22 fighters, each with a combo, two specials, an ultimate, alternate skins, and variant finishes',
+      'Seven arenas with scripted hazards: lava eruptions, meteor showers, a vanishing halo, a giant phone that swipes you off, a haunted house that eats you, and a midnight pizzeria',
       'Server-authoritative combat with percent damage, knockback, stocks, parries, projectiles, and bots that fight back',
       'Coins, daily missions, case-opening capsules, Game Passes and Robux purchases through MarketplaceService, all persisted with DataStore',
       'Map and mode voting, teams, spectating, mobile touch controls, and an MVP showcase after every round',
     ],
     stats: [
-      { n: 15, label: 'playable fighters' },
-      { n: 6, label: 'arenas with live hazards' },
-      { n: 46, suffix: 'K+', label: 'lines of Luau' },
-      { n: 75, suffix: '+', label: 'scripts, client and server' },
+      { n: 22, label: 'playable fighters' },
+      { n: 7, label: 'arenas with live hazards' },
+      { n: 59, suffix: 'K+', label: 'lines of Luau' },
+      { n: 100, suffix: '+', label: 'scripts, client and server' },
     ],
     links: [
-      { label: 'Play on Roblox', href: 'https://www.roblox.com/games/112271785167848/Brainrot-Brawl' },
+      { label: 'Play on Roblox', href: 'https://www.roblox.com/games/112271785167848/Bozo-Bash' },
       { label: 'Browse my GitHub', href: 'https://github.com/Tonesman44?tab=repositories' },
     ],
     media: {
       type: 'reel',
-      cover: brCover,
+      cover: bbClash,
       clips: [
-        { src: video(1), poster: br1a, title: 'Fighter select into Monster Manor', caption: 'Pick a fighter and an intro emote, lock in, and spawn into the haunted house.' },
+        { src: `${import.meta.env.BASE_URL}video/bozo-bash-trailer.mp4`, poster: bbTrailer, label: 'Animated trailer', sound: true, title: 'The Bozo Bash trailer', caption: 'Animated in Blender with the game’s own fighters, arenas, moves, and battle theme.' },
+        { src: video(1), poster: br1a, title: 'Fighter select into Monster Manor', caption: 'Real gameplay from an earlier build: pick a fighter and an intro emote, lock in, and spawn into the haunted house.' },
         { src: video(2), poster: br2c, title: 'The lobby and Hall of Champions', caption: 'Every fighter stands on a lit pedestal with its name and role. Shops are down the street.' },
         { src: video(3), poster: br3b, title: 'Eight-player free-for-all', caption: 'Percent damage, stocks, ultimates charging, and a Titan Spill landing mid-fight.' },
         { src: video(4), poster: br4a, title: 'The manor gets hungry', caption: 'Monster Manor’s mouth drags everyone across the floor. Jump it or get eaten.' },
       ],
       stills: [
-        { src: brCover, alt: 'Brainrot Brawl cover art' },
-        { src: br2a, alt: 'The lobby with fighters on pedestals' },
-        { src: br1b, alt: 'Spawning into Monster Manor' },
-        { src: br4b, alt: 'Monster Manor’s mouth glowing red' },
+        { src: bbRoster, title: 'The roster', caption: 'Some of the 22 fighters, plus two pets. Rendered from the in-game models.', alt: 'Key art: Bozo Bash fighters lined up' },
+        { src: bbManor, title: 'Monster Manor', caption: 'The floor has teeth. Rendered from the in-game arena.', alt: 'Key art: fighters falling into Monster Manor’s mouth' },
+        { src: bbWinter, title: 'The Snow Globe', caption: 'Sigma Claus against Frostini Gelatini on the frozen pond.', alt: 'Key art: Sigma Claus fights Frostini in the snow globe' },
+        { src: bbSpace, title: 'The Nebula', caption: 'Meteors overhead, and 67 sending the Moggler into orbit.', alt: 'Key art: 67 launches the Moggler in the Nebula arena' },
       ],
     },
   },
