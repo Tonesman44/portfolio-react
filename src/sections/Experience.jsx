@@ -5,7 +5,6 @@ import { Section, SectionHead } from '../components/Section.jsx'
 import Reveal, { RevealList } from '../components/Reveal.jsx'
 import Plate from '../components/Plate.jsx'
 import { useCut } from '../components/Cut.jsx'
-import { event } from '../lib/visits.js'
 import { experience } from '../data/experience.js'
 
 function Clients({ c }) {
@@ -13,7 +12,7 @@ function Clients({ c }) {
   return (
     <Reveal delay={0.1} className="clients">
       <p className="clients__title">{c.title}</p>
-      <a className="clients__feature" href={f.href} target="_blank" rel="noreferrer" onClick={() => event('Client link', { client: f.name })}>
+      <a className="clients__feature" href={f.href} target="_blank" rel="noreferrer">
         <span className="clients__badge"><i />{f.badge}</span>
         <span className="clients__name">{f.name} <em>{f.product}</em></span>
         <span className="clients__text">{f.text}</span>
@@ -21,7 +20,7 @@ function Clients({ c }) {
       </a>
       <div className="clients__list">
         {c.list.map((x) => (
-          <a key={x.name} className="clients__chip" href={x.href} target="_blank" rel="noreferrer" onClick={() => event('Client link', { client: x.name })}>
+          <a key={x.name} className="clients__chip" href={x.href} target="_blank" rel="noreferrer">
             {x.name} <FaArrowUpRightFromSquare aria-hidden="true" />
           </a>
         ))}

@@ -10,7 +10,6 @@ import CaseStudy from '../components/CaseStudy.jsx'
 import { useCut } from '../components/Cut.jsx'
 import useMedia from '../hooks/useMedia.js'
 import { NAV_H } from '../lib/scroll.js'
-import { event, viewOnce } from '../lib/visits.js'
 import { projects } from '../data/projects.js'
 import { site } from '../data/site.js'
 
@@ -50,7 +49,6 @@ function ProjectCard({ p, i, cardRef, nextRef, stack }) {
 
   const toggle = () => {
     setOpen((o) => !o)
-    if (!open) event('Project details opened', { project: p.title })
   }
 
   return (
@@ -59,8 +57,6 @@ function ProjectCard({ p, i, cardRef, nextRef, stack }) {
       className={`pcard ${stack ? 'is-stacked' : ''}`}
       style={stack ? { scale, filter, zIndex: i + 1, top } : undefined}
       aria-labelledby={`${p.slug}-title`}
-      onViewportEnter={() => viewOnce(`/projects/${p.slug}`)}
-      viewport={{ amount: 0.4, once: true }}
     >
       <div className="pcard__inner">
         <div className="pcard__text">
@@ -109,7 +105,7 @@ function ProjectCard({ p, i, cardRef, nextRef, stack }) {
 
           <div className="pcard__links">
             {p.caseStudy && (
-              <a href={`#case-${p.slug}`} className="btn btn--ghost" onClick={(e) => { e.preventDefault(); cutTo(`case-${p.slug}`); event('Case study opened', { project: p.title }) }}>
+              <a href={`#case-${p.slug}`} className="btn btn--ghost" onClick={(e) => { e.preventDefault(); cutTo(`case-${p.slug}`) }}>
                 Read the case study
               </a>
             )}
@@ -120,7 +116,6 @@ function ProjectCard({ p, i, cardRef, nextRef, stack }) {
                 target="_blank"
                 rel="noreferrer"
                 className={`btn ${j === 0 ? 'btn--red' : 'btn--ghost'}`}
-                onClick={() => event('Project link', { project: p.title, link: l.label })}
               >
                 {l.label} <FaArrowUpRightFromSquare aria-hidden="true" />
               </a>

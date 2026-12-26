@@ -14,7 +14,6 @@ import gradFriends from '../assets/photos/graduation-friends.jpg'
 import episodeThumb from '../assets/photos/tutv-episode.jpg'
 import igThumb from '../assets/photos/tutv-interview.jpg'
 import Tilt from '../components/Tilt.jsx'
-import { event } from '../lib/visits.js'
 
 const TUTV_PAGE = 'https://templetv.net/shows/temple-esports-central/marvel-rivals/'
 const IG_POST = 'https://www.instagram.com/p/DIwbhHRtvo1/'
@@ -36,7 +35,7 @@ function EpisodePlayer() {
     )
   }
   return (
-    <button type="button" className="tv__frame tv__poster" onClick={() => { setPlaying(true); event('Media link', { link: 'TempleTV play' }) }} aria-label="Play the Temple Esports Central episode">
+    <button type="button" className="tv__frame tv__poster" onClick={() => setPlaying(true)} aria-label="Play the Temple Esports Central episode">
       <img src={episodeThumb} alt="Antonio in the TUTV studio with the Temple Esports Central hosts" loading="lazy" />
       <span className="tv__play"><FaPlay aria-hidden="true" /></span>
       <span className="tv__dur">22 min</span>
@@ -174,8 +173,8 @@ export default function About() {
               <h3 id="tv-title" className="h2">Interviewed on Temple TV</h3>
               <p>Temple University Television invited me into the studio as the Marvel Rivals game lead. The hosts and I talked about starting a brand-new team for the club and what it takes to lead one. Recorded March 2025.</p>
               <div className="tv__links">
-                <a className="btn btn--red" href={TUTV_PAGE} target="_blank" rel="noreferrer" onClick={() => event('Media link', { link: 'TempleTV episode' })}>Full episode on TempleTV <FaArrowUpRightFromSquare aria-hidden="true" /></a>
-                <a className="tv__clip" href={IG_POST} target="_blank" rel="noreferrer" onClick={() => event('Media link', { link: 'Instagram clip' })}>
+                <a className="btn btn--red" href={TUTV_PAGE} target="_blank" rel="noreferrer">Full episode on TempleTV <FaArrowUpRightFromSquare aria-hidden="true" /></a>
+                <a className="tv__clip" href={IG_POST} target="_blank" rel="noreferrer">
                   <img src={igThumb} alt="" loading="lazy" />
                   <span><b>Interview clip</b>TUTV on Instagram</span>
                   <FaInstagram aria-hidden="true" />

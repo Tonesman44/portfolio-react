@@ -30,12 +30,6 @@ Requires Node 20.19+ (Vite 7).
 
 After deploying, paste the URL into LinkedIn's Post Inspector to refresh its cached preview.
 
-### Analytics
-
-The site uses Vercel Web Analytics, which sets no cookies and collects no personal data (`src/lib/analytics.js`). Turn it on in the Vercel dashboard: Project, Analytics, Enable. It does nothing in `npm run dev`.
-
-Because the site is one page, it reports a page view the first time a visitor reaches each section (`/about`, `/projects`, ...) and each project card (`/projects/movie-club-video`, ...), so the Pages list in the dashboard shows which projects people actually look at. Clicks on project links, case study tabs, resume downloads and the contact form are also sent as custom events, which Vercel only shows on the Pro plan.
-
 ## How the page is put together
 
 | Section | File |

@@ -8,7 +8,6 @@ import '@fontsource/big-shoulders-display/latin-900'
 import './tokens.css'
 import './room.css'
 import { site } from '../data/site.js'
-import { viewOnce } from '../lib/visits.js'
 import { LEVEL, ORDER, SCENES, SKILLS, SPOTS, THEMES, THEME_SCENE } from './content.js'
 import { windowPainter } from './codeArt.js'
 import { useCamera } from './useCamera.js'
@@ -49,7 +48,6 @@ export default function Room() {
     setAt(next)
     setSkill(null)
     history.replaceState(null, '', next === 'room' ? location.pathname + location.search : '#' + next)
-    viewOnce(next === 'room' ? '/' : '/' + next)
   }, [])
 
   // The theme lives on <html> so the page background behind the room changes with it.
