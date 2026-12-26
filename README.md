@@ -25,8 +25,8 @@ Requires Node 20.19+ (Vite 7).
 
 `index.html` has Open Graph and Twitter tags, and `public/og-image.jpg` (1200x630) is the card LinkedIn, iMessage, Slack and Discord show. Those tags need absolute URLs, so the build fills in `%SITE_URL%`:
 
-- On Vercel it uses the project's production domain automatically.
-- For a custom domain, set the `SITE_URL` environment variable in Vercel (for example `https://antoniofabrizio.com`).
+- On Netlify and Vercel it uses the site's main address automatically, including a custom domain set as the primary one.
+- To override it, set the `SITE_URL` environment variable on the host (for example `https://antoniofabrizio.com`).
 
 After deploying, paste the URL into LinkedIn's Post Inspector to refresh its cached preview.
 
