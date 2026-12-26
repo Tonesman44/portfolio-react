@@ -28,7 +28,7 @@ export const SPOTS = {
   room:       { label: 'Room',       t: [0, 70, -2400],       a: -3,  b: 0,   w: 2600, h: 1700, fw: .8, fh: .66, title: 'Welcome in', text: 'This is the whole portfolio. Tap anything to walk over to it, and drag to look around.' },
   window:     { label: 'Window',     t: [-700, -150, -2400],  a: 0,   b: 0,   w: 1050, h: 950,  title: 'The view is live code', text: 'Every frame is redrawn as colored text. Click the window to change the view.' },
   about:      { label: 'About',      t: [560, -560, -2400],   a: 0,   b: 0,   w: 1260, h: 500,  title: 'About me', text: 'Engineer by day, operator by night. Hover the photo to see it as code.' },
-  projects:   { label: 'Projects',   t: [540, 45, -2320],     a: -2,  b: 0,   w: 1130, h: 670,  title: 'Projects', text: 'Pick a project, then use the tabs: screens, highlights, how it’s built, and the case study.' },
+  projects:   { label: 'Projects',   t: [540, 45, -2320],     a: -2,  b: 0,   w: 1130, h: 670,  title: 'Projects', text: 'Pick a project on the screen. Esc closes it, and Esc again steps back.' },
   experience: { label: 'Experience', t: [-1294, -110, -1250], a: 0,   b: -87, w: 1740, h: 1040, fh: .83, max: 2300, title: 'Experience', text: 'Pinned to the wall: where I have worked, plus a few souvenirs.' },
   skills:     { label: 'Skills',     t: [1218, -110, -1300],  a: 0,   b: 87,  w: 1440, h: 1040, fh: .8, max: 2200, title: 'Skills', text: 'One book per skill, taller means I reach for it more. Click a book to see where I used it.' },
   resume:     { label: 'Resume',     t: [-700, 556, -2085],   a: -90, b: 0,   w: 640,  h: 540, fh: .88, min: 940, title: 'Resume', text: 'The full resume, straight from above. Grab the PDF from the sticky note.' },

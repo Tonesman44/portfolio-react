@@ -90,7 +90,7 @@ export function useCamera({ sceneRef, worldRef, at, tick }) {
     // Drag: the picture follows the finger. A drag must not also count as a click on what was under it.
     let drag = null, dragged = false
     const onDown = (e) => {
-      if (e.button !== 0 || e.target.closest('video, input, a')) return
+      if (e.button !== 0 || e.target.closest('video, input, a, .arena')) return
       drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false }
       dragged = false
     }

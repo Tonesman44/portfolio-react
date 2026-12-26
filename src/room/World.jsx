@@ -3,7 +3,7 @@ import { site } from '../data/site.js'
 import { ABOUT, JOBS, LEVEL, RESUME, SKILLS, SOUVENIRS, photos } from './content.js'
 import { photoPainter } from './codeArt.js'
 import { Cross, Out, Place, Plane, Tag } from './Plane.jsx'
-import Monitor from './Monitor.jsx'
+import Computer from './computer/Computer.jsx'
 
 /* The room is 2600 wide (x from -1300 to 1300), 1700 tall (ceiling -850, floor 850) and
    2400 deep (back wall at z -2400, the open side at z 0). */
@@ -54,8 +54,8 @@ const Shell = memo(function Shell() {
       <Plane c="stand" x={540} y={398} z={-2326} w={110} h={76} />
       <Plane c="kbd" x={540} y={432} z={-1780} w={400} h={140} rx={90} />
       <Plane c="mouse" x={800} y={432} z={-1780} w={62} h={100} rx={90} />
-      <Cross c="lamp-arm" x={-30} y={300} z={-2290} w={12} h={270} />
-      <Cross c="lamp-head" x={-30} y={150} z={-2290} w={190} h={110} />
+      <Cross c="lamp-arm" x={-62} y={300} z={-2290} w={12} h={270} />
+      <Cross c="lamp-head" x={-62} y={150} z={-2290} w={164} h={110} />
       <Plane c="lamp-pool" x={90} y={433} z={-2080} w={640} h={560} rx={90} k={4} />
 
       {/* Bookcase sides and top */}
@@ -228,7 +228,7 @@ function Shelves({ sel, pick }) {
   )
 }
 
-export default function World({ at, go, theme, canvasRef, nextScene, skill, pickSkill, arrows }) {
+export default function World({ at, go, theme, canvasRef, nextScene, skill, pickSkill, arrows, back }) {
   const here = { at, go }
   return (
     <>
@@ -240,7 +240,7 @@ export default function World({ at, go, theme, canvasRef, nextScene, skill, pick
 
       <Place id="about" c="about" {...here} x={560} y={-560} z={-2386} w={1200} h={400}><About theme={theme} /></Place>
 
-      <Place id="projects" c="monitor" {...here} x={540} y={45} z={-2320} w={1100} h={640}><Monitor arrowsRef={arrows} /></Place>
+      <Place id="projects" c="monitor" {...here} x={540} y={45} z={-2320} w={1100} h={640}><Computer here={at === 'projects'} arrowsRef={arrows} backRef={back} /></Place>
 
       {/* Resume: a sheet of paper on the side table under the window */}
       <Place id="resume" c="paper" {...here} x={-700} y={556} z={-2085} w={400} h={518} rx={90} k={0.5}><Sheet /></Place>

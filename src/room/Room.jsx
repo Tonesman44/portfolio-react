@@ -4,6 +4,7 @@ import '@fontsource-variable/fraunces'
 import '@fontsource-variable/fraunces/wght-italic.css'
 import '@fontsource/jetbrains-mono/latin-400.css'
 import '@fontsource/jetbrains-mono/latin-600.css'
+import '@fontsource/big-shoulders-display/latin-900'
 import './tokens.css'
 import './room.css'
 import { site } from '../data/site.js'
@@ -26,7 +27,7 @@ export default function Room() {
   const scene = scenePick || THEME_SCENE[theme]
 
   const sceneRef = useRef(null), worldRef = useRef(null), canvasRef = useRef(null)
-  const paint = useRef(null), sceneNow = useRef(scene), flash = useRef(0), arrows = useRef(null)
+  const paint = useRef(null), sceneNow = useRef(scene), flash = useRef(0), arrows = useRef(null), back = useRef(null)
   useEffect(() => { sceneNow.current = scene }, [scene])
 
   // Redraw the window about 15 times a second. Lightning brightens the patch of floor under the window
@@ -77,7 +78,7 @@ export default function Room() {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') return go('room')
+      if (e.key === 'Escape') return at === 'projects' && back.current?.() ? undefined : go('room') // an open app closes first
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
       if (!step || e.target.closest?.('input, textarea, video')) return
       if (at === 'projects' && arrows.current?.(step)) return // the gallery takes the arrows while it is open
@@ -113,7 +114,7 @@ export default function Room() {
     <div className="room" data-at={at}>
       <div className="scene" ref={sceneRef} onClick={onSceneClick}>
         <div className="world" ref={worldRef}>
-          <World at={at} go={go} theme={theme} canvasRef={canvasRef} nextScene={nextScene} skill={skill} pickSkill={setSkill} arrows={arrows} />
+          <World at={at} go={go} theme={theme} canvasRef={canvasRef} nextScene={nextScene} skill={skill} pickSkill={setSkill} arrows={arrows} back={back} />
         </div>
       </div>
       <div className="vignette" />
