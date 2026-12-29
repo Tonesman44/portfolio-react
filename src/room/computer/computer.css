@@ -15,7 +15,7 @@
 .taskbar button[aria-current="true"] { color: #fff; background: #ffffff1f; }
 .taskbar i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; font: 700 9px var(--body); color: #fff; background: #3d4c55; }
 .taskbar .ic-bozo-bash i { background: #6a2be0; color: #ffd23e; } .taskbar .ic-underneath i { background: #0f5147; }
-.taskbar .ic-movie-club-video i { background: #8d3a2a; } .taskbar .ic-fairmount-dog-co i { background: #3f6d43; } .taskbar .ic-activestaysplanned i { background: #2b62a8; } .taskbar .ic-lessons i { background: #ffb454; color: #17110a; }
+.taskbar .ic-movie-club-video i { background: #8d3a2a; } .taskbar .ic-templedex i { background: #dc0a2d; } .taskbar .ic-activestaysplanned i { background: #2b62a8; } .taskbar .ic-lessons i { background: #ffb454; color: #17110a; }
 .taskbar time { margin-left: auto; font-variant-numeric: tabular-nums; color: #a3b1ba; }
 
 /* Home */

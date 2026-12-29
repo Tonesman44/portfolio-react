@@ -24,6 +24,12 @@ import fmAbout from '../assets/projects/fairmount/about.jpg'
 import fmTestimonials from '../assets/projects/fairmount/testimonials.jpg'
 import fmSchedule from '../assets/projects/fairmount/schedule.jpg'
 
+import tdEntry from '../assets/projects/templedex/entry.jpg'
+import tdCourse from '../assets/projects/templedex/course.jpg'
+import tdBattle from '../assets/projects/templedex/battle.jpg'
+import tdVerdict from '../assets/projects/templedex/verdict.jpg'
+import tdHome from '../assets/projects/templedex/home.jpg'
+
 import aspHome from '../assets/projects/activestays/home.jpg'
 import aspHotels from '../assets/projects/activestays/hotels.jpg'
 import aspFlights from '../assets/projects/activestays/flights.jpg'
@@ -140,6 +146,42 @@ export const projects = [
         { src: bbManor, title: 'Monster Manor', caption: 'The floor has teeth. Rendered from the in-game arena.', alt: 'Key art: fighters falling into Monster Manor’s mouth' },
         { src: bbWinter, title: 'The Snow Globe', caption: 'Sigma Claus against Frostini Gelatini on the frozen pond.', alt: 'Key art: Sigma Claus fights Frostini in the snow globe' },
         { src: bbSpace, title: 'The Nebula', caption: 'Meteors overhead, and 67 sending the Moggler into orbit.', alt: 'Key art: 67 launches the Moggler in the Nebula arena' },
+      ],
+    },
+  },
+  {
+    slug: 'templedex',
+    title: 'TempleDex',
+    kicker: 'Rate My Professors as a Pokédex',
+    context: 'Started as a Python class final project at Temple with Jeffrey Cheung, rebuilt in 2026',
+    tagline: 'A Pokédex for Temple professors: search by name or course code, then send two of them into a battle to see who to take.',
+    stack: ['Python', 'Flask', 'JavaScript', 'CSS', 'Rate My Professors GraphQL', 'Render'],
+    summary:
+      'Students mostly open Rate My Professors to compare the people teaching one course, so that is what this is built around. Type a course code and it lists everyone who teaches it. Pick two and they fight stat by stat: quality, difficulty, would take again, review count and their rating in that course. Every professor gets a type from their department, a pixel sprite generated from their ID, and their real photo when Temple’s directory has one.',
+    framework: [
+      'A small Flask server talks to the same GraphQL endpoint the Rate My Professors site uses. That endpoint only searches by name, so the server downloads all 6,666 Temple professors once, keeps them in memory, and answers course, department, type and sort queries from that index.',
+      'The front end is plain HTML, CSS and JavaScript with no framework: the device, the screens and the battle arena are all CSS, and the sprites are drawn on a 14 by 14 canvas from a seeded random generator.',
+    ],
+    highlights: [
+      'Course search over an in-memory index of every Temple professor, refreshed daily',
+      'Turn-based battle screen that compares two professors and ends with a verdict and a full scoreboard',
+      'Photo lookup across thirteen Temple college directories, with rules that avoid showing the wrong person',
+      'Catching saved in localStorage, three evolution stages, and legendary professors rated 4.8 and up',
+      'Shareable links to any professor, search or battle, deployed on Render from a blueprint file',
+    ],
+    links: [
+      { label: 'Open TempleDex', href: 'https://templedex.onrender.com/' },
+      { label: 'See the code', href: 'https://github.com/Tonesman44/Python-Final-Project' },
+    ],
+    media: {
+      type: 'slides',
+      host: 'templedex.onrender.com',
+      slides: [
+        { title: 'A professor', caption: 'Real photo from Temple’s directory, a type from the department, and stats from Rate My Professors.', image: tdEntry, path: '/#/p/2173472' },
+        { title: 'Search by course', caption: 'Type CIS 1051 and get everyone who teaches it, with how many of their reviews are for that course.', image: tdCourse, path: '/#/q/cis 1051' },
+        { title: 'Battle', caption: 'Two professors trade hits, one stat per round. The better number lands the hit.', image: tdBattle, path: '/#/vs/2173472/249690/CIS1068' },
+        { title: 'The verdict', caption: 'Every stat side by side, and who to take for the course.', image: tdVerdict, path: '/#/vs/2173472/249690/CIS1068' },
+        { title: 'Everyone at Temple', caption: 'All 6,666 professors, with filters for department and type and sorting by rating or difficulty.', image: tdHome, path: '/' },
       ],
     },
   },

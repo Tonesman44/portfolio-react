@@ -13,7 +13,7 @@ const APPS = [
   { id: 'bozo-bash', name: 'Bozo Bash', short: 'BB' },
   { id: 'underneath', name: 'The Underneath', short: 'U' },
   { id: 'movie-club-video', name: 'Movie Club Video', short: 'MC' },
-  { id: 'fairmount-dog-co', name: 'Fairmount Dog Co.', short: 'F' },
+  { id: 'templedex', name: 'TempleDex', short: 'TD' },
   { id: 'activestaysplanned', name: 'ActiveStaysPlanned', short: 'AS' },
   { id: 'lessons', name: 'What I learned', short: '✎' },
 ]
@@ -42,7 +42,7 @@ function Home({ open }) {
       <Tile id="bozo-bash" open={open} className="big" image={m('bozo-cover.jpg')} video={m('bozo-huge-update.mp4')} start={40.4} tag="Huge update, December 2026" title="Bozo Bash" line="24 fighters, seven arenas, five modes. Live on Roblox." />
       <Tile id="underneath" open={open} className="big dark" image={m('underneath-cover.jpg')} video={m('floor-sewers.mp4')} tag="In development" title="The Underneath" line="Co-op horror. He hunts by sound." />
       <Tile id="movie-club-video" open={open} image={cover('movie-club-video')} title="Movie Club Video" line="Full stack, live, with a case study" />
-      <Tile id="fairmount-dog-co" open={open} image={cover('fairmount-dog-co')} title="Fairmount Dog Co." line="Client site, shipped" />
+      <Tile id="templedex" open={open} image={cover('templedex')} title="TempleDex" line="Rate My Professors as a Pokédex" />
       <Tile id="activestaysplanned" open={open} image={cover('activestaysplanned')} title="ActiveStaysPlanned" line="Travel booking, team of two" />
       <button className="note" onClick={() => open('lessons')}>
         <b>What I learned</b>
